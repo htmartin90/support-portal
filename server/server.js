@@ -86,6 +86,40 @@ app.post('/api/requests', (req, res) => {
   });
 });
 
+app.get('/api/requests/:userId', (req, res) => {
+  const { userId } = req.params;
+
+  const sql = 'SELECT * FROM requests WHERE user_id = ? ORDER BY created_at DESC';
+
+  db.query(sql, [userId], (err, results) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ error: 'Failed to fetch requests.'});
+    }
+
+    res.json(results);
+  });
+});
+
+app.get('/api/request/:id', (req, res) => {
+  const { id } = req.params;
+
+  const sql = 'SELECT * FROM requests WHERE id = ?';
+
+  db.query(sql, [id], (err, results) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ error: 'Failed to fetch request detail.' });
+    }
+
+    if (results.length === 0) {
+      return res.status(404).json({ error: 'Request not found.' });
+    }
+
+    res.json(results[0]);
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
