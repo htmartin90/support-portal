@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device=width, initial-=scale=1.0">
+    <title>Submit Request</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/submit-request.js" defer></script>
+</head>
+<body>
+    <h1>Submit a Support Request</h1>
+
+    <form id="requestForm">
+        <label for="subject">Subject</label><br>
+        <input type="text" id="subject" name="subject" required><br><br>
+
+        <label for="category">Category</label><br>
+        <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option value="Billing">Billing</option>
+            <option value="Technical Support">Technical Support</option>
+            <option value="Account Access">Account Access</option>
+            <option value="Card Issues">Card Issues</option>
+            <option value="Fraud / Security">Fraud / Security</option>
+            <option value="General Inquiry">General Inquiry</option>
+        </select><br><br>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="6" required></textarea><br><br>
+
+        <button type="submit">Submit Request</button>
+    </form>
+    <p id="message"></p>
+    <br>
+    <a href="dashboard.html">Back to Dashboard</a> 
+</body>
+</html>

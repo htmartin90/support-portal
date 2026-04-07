@@ -68,6 +68,24 @@ app.post('/api/login', (req,res) => {
   });
 });
 
+app.post('/api/requests', (req, res) => {
+  const { user_id, subject, category, description } = req.body;
+
+  const sql = `
+    INSERT INTO requests (user_id, subject, category, description)
+    VALUES (?, ?, ?, ?)
+  `;
+
+  db.query(sql, [user_id, subject, category, description], (err, result) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ error: 'Failed to submit request.' });
+    }
+
+    res.json({ message: 'Request submitted successfully.' })
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
