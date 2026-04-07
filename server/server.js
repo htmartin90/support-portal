@@ -28,6 +28,46 @@ app.get('/api/db-test', (req, res) => {
   });
 });
 
+app.post('/api/register', (req, res) => {
+  const { full_name, email, password } = req.body;
+
+  const sql = 'INSERT  INTO users (full_name, email, password) VALUES (?, ?, ?)';
+
+  db.query(sql, [full_name, email, password], (err, result) => {
+    if (err) {
+      console.error(err);
+
+      if (err.code === 'ER_DUP_ENTRY') {
+        return res.status(400).jason({ error: 'Email already exists.' });
+      }
+
+      return res.status(500).json({ error: 'Failed to register user.' });
+    }
+
+    res.json({ message: 'User registered successfully.' });
+
+  });
+});
+
+app.post('/api/login', (req,res) => {
+  const { email, password } = req.body;
+
+  const sql = 'SELECT * FROM users WHERE email = ? AND password = ?';
+
+  db.query(sql, [email, password], (err, results) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ error: 'Login failed.' });
+    }
+
+    if (results.length === 0) {
+      return res.status(401).json({ error: 'Invalid email or password' });
+    }
+
+    res.json(results[0]);
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
