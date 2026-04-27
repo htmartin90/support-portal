@@ -719,16 +719,14 @@ select.error {
     }
 
     .auth-page {
-        min-height: 100vh;
-        padding: 1.5rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        padding-left: 20px;
+        padding-right: 20px;
     }
-
+    
     .auth-card {
         width: 100%;
-        max-width: 100%;
-        margin: 0 auto;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
     }
 }
