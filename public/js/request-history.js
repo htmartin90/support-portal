@@ -40,9 +40,10 @@ async function loadRequests(userId) {
                     <p>${request.category} • Submitted on ${formatDate(request.created_at)}</p>
                 </div>
 
-                <span class="status ${getStatusClass(request.status)}">${request.status}</span>
-
-                <a href="request-detail.html?id=${request.id}" class="details-link">View Details</a>
+                <div class="request-actions">
+                    <span class="status ${getStatusClass(request.status)}">${request.status}</span>
+                    <a href="request-detail.html?id=${request.id}" class="details-link">View Details</a>
+                </div>
             `;
 
             requestList.appendChild(requestCard);
