@@ -30,7 +30,7 @@ document.getElementById('loginForm').addEventListener('submit', async function (
   
           setTimeout(() => {
               window.location.href = 'dashboard.html';
-          }, 500);
+            }, 500);
         } else {
           message.textContent = data.error;
           message.className = "form-message error";
@@ -40,5 +40,5 @@ document.getElementById('loginForm').addEventListener('submit', async function (
         console.error('Error:', error);
         message.textContent = 'Something went wrong.';
         message.className = "form-message error";
-    }
-  });
+        }
+});
