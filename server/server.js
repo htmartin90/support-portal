@@ -6,7 +6,7 @@ const db = require('./db');
 
 // create app and set port
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 //middleware
 app.use(cors());
