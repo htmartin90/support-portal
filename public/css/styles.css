@@ -718,8 +718,17 @@ select.error {
         gap: 12px;
     }
 
+    .auth-page {
+        min-height: 100vh;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
     .auth-card {
-        width: 90%;
-        padding: 28px;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
     }
 }
