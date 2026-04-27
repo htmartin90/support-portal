@@ -16,7 +16,7 @@ async function loadDashboardRequests(userId) {
     const requestList = document.getElementById('requestList');
 
     try {
-        const response = await fetch(`http://localhost:3000/api/requests/${userId}`);
+        const response = await fetch(`/api/requests/${userId}`);
 
         const requests = await response.json();
 

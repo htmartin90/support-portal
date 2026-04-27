@@ -22,7 +22,7 @@ async function loadRequestDetail() {
     }
 
     try {
-        const response = await fetch(`http://localhost:3000/api/request/${requestId}`);
+        const response = await fetch(`/api/request/${requestId}`);
         const request = await response.json();
 
         if (!response.ok) {
