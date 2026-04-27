@@ -1,24 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic page setup -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Login | Support Portal</title>
+
+    <!-- Shared stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Page JavaScript -->
     <script src="js/login.js" defer></script>
 </head>
-<body>
-    <h1>Login</h1>
+<body class="auth-page">
 
-    <form id="loginForm">
-        <label for="email">Email</label><br>
-        <input type="email" id="email" name="email" required><br><br>
+    <main class="auth-container">
 
-        <label for="password">Password</label><br>
-        <input type="password" id="password" name="password" required><br><br>
+        <section class="auth-card">
+            <p class="eyebrow">Customer Access</p>
+            <h1>Log in to Support Portal</h1>
+            <p class="auth-intro">View your dashboard, submit requests, and track your support history.</p>
 
-        <button type="submit">Submit</button>
-    </form>
-    <p id="message"></p>
+            <form id="loginForm" class="request-form">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="primary-button auth-button">Log In</button>
+
+                <p id="message" class="form-message"></p>
+
+            </form>
+
+            <p class="auth-switch">
+                Don’t have an account?
+                <a href="register.html">Create one</a>
+            </p>
+        </section>
+
+    </main>
+
 </body>
 </html>

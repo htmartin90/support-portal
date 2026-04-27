@@ -1,45 +1,83 @@
-const user = JSON.parse(localStorage.getItem('user'));
-const requestList = document.getElementById('requestList');
+// Runs when the request history page loads
+document.addEventListener('DOMContentLoaded', function () {
+    const userId = localStorage.getItem('userId');
 
-if(!user) {
-    window.location.href= 'login.html';
-} else {
-    loadRequests();
-}
+    if (!userId) {
+        window.location.href = 'login.html';
+        return;
+    }
 
-async function loadRequests() {
+    loadRequests(userId);
+});
+
+// Gets all requests for the logged-in user
+async function loadRequests(userId) {
+    const requestList = document.getElementById('requestList');
+
     try {
-        const response = await fetch(`http://localhost:3000/api/requests/${user.id}`);
+        const response = await fetch(`http://localhost:3000/api/requests/${userId}`);
         const requests = await response.json();
 
         if (!response.ok) {
-            requestList.textContent = 'Failed to load requests';
+            requestList.innerHTML = '<p class="error-message">Failed to load requests.</p>';
             return;
         }
-        
+
         if (requests.length === 0) {
-            requestList.innerHTML = '<p>No requests submitted yet.</p>';
+            requestList.innerHTML = '<p class="empty-message">No requests submitted yet.</p>';
             return;
         }
 
-        let html = '';
+        requestList.innerHTML = '';
 
-        requests.forEach((request) => {
-            html += `
-              <div class="request-card">
-                <h3>
-                  <a href="request-detail.html?id=${request.id}">${request.subject}</a>
-                </h3>
-                <p><strong>Category:</strong> ${request.category}</p>
-                <p><strong>Status:</strong> ${request.status}</p>
-                <p><strong>Submitted:</strong> ${new Date(request.created_at).toLocaleString()}</p>
-              </div>
-              <hr>
+        requests.forEach(function (request) {
+            const requestCard = document.createElement('article');
+            requestCard.classList.add('request-card');
+
+            requestCard.innerHTML = `
+                <div>
+                    <h3>${request.subject}</h3>
+                    <p>${request.category} • Submitted on ${formatDate(request.created_at)}</p>
+                </div>
+
+                <span class="status ${getStatusClass(request.status)}">${request.status}</span>
+
+                <a href="request-detail.html?id=${request.id}" class="details-link">View Details</a>
             `;
-          });
-        requestList.innerHTML = html;
+
+            requestList.appendChild(requestCard);
+        });
+
     } catch (error) {
         console.error('Error loading requests:', error);
-        requestList.textContent = 'Something went wrong.';
+        requestList.innerHTML = '<p class="error-message">Something went wrong while loading requests.</p>';
     }
+}
+
+// Changes status text into the correct CSS class
+function getStatusClass(status) {
+    if (status === 'Pending') {
+        return 'pending';
+    }
+
+    if (status === 'In Progress') {
+        return 'progress';
+    }
+
+    if (status === 'Resolved') {
+        return 'resolved';
+    }
+
+    return 'pending';
+}
+
+// Formats database date for display
+function formatDate(dateString) {
+    const date = new Date(dateString);
+
+    return date.toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+    });
 }

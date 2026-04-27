@@ -1,37 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic page setup -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device=width, initial-=scale=1.0">
-    <title>Submit Request</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Request | Support Portal</title>
+
+    <!-- Shared stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Page JavaScript -->
     <script src="js/submit-request.js" defer></script>
+    <script src="js/logout.js"></script>
 </head>
 <body>
-    <h1>Submit a Support Request</h1>
 
-    <form id="requestForm">
-        <label for="subject">Subject</label><br>
-        <input type="text" id="subject" name="subject" required><br><br>
+    <!-- Shared header/navigation -->
+    <header class="site-header">
+        <div class="header-container">
+            <h1 class="logo">Support Portal</h1>
 
-        <label for="category">Category</label><br>
-        <select id="category" name="category" required>
-            <option value="">Select a category</option>
-            <option value="Billing">Billing</option>
-            <option value="Technical Support">Technical Support</option>
-            <option value="Account Access">Account Access</option>
-            <option value="Card Issues">Card Issues</option>
-            <option value="Fraud / Security">Fraud / Security</option>
-            <option value="General Inquiry">General Inquiry</option>
-        </select><br><br>
+            <nav class="main-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="submit-request.html" class="active">Submit Request</a>
+                <a href="request-history.html">Request History</a>
+                <a href="#" id="logoutLink">Logout</a>
+            </nav>
+        </div>
+    </header>
 
-        <label for="description">Description</label>
-        <textarea id="description" name="description" rows="6" required></textarea><br><br>
+    <!-- Main page content -->
+    <main class="dashboard-container">
 
-        <button type="submit">Submit Request</button>
-    </form>
-    <p id="message"></p>
-    <br>
-    <a href="dashboard.html">Back to Dashboard</a> 
+        <!-- Page intro section -->
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">New Support Request</p>
+                <h2>Submit a request</h2>
+                <p>Use this form to send a new support request and track its status from your dashboard.</p>
+            </div>
+
+            <a href="dashboard.html" class="primary-button">Back to Dashboard</a>
+        </section>
+
+        <!-- Request form section -->
+        <section class="form-section">
+            <div class="section-header">
+                <h2>Request Details</h2>
+            </div>
+
+            <form id="requestForm" class="request-form">
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input 
+                        type="text" 
+                        id="subject" 
+                        name="subject" 
+                        placeholder="Example: Trouble logging into my account"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Billing">Billing</option>
+                        <option value="Technical Support">Technical Support</option>
+                        <option value="Account Access">Account Access</option>
+                        <option value="Card Issues">Card Issues</option>
+                        <option value="Fraud / Security">Fraud / Security</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea 
+                        id="description" 
+                        name="description" 
+                        rows="6" 
+                        placeholder="Describe what is happening and include any helpful details."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="primary-button form-button">Submit Request</button>
+
+                <p id="message" class="form-message"></p>
+
+            </form>
+        </section>
+
+    </main>
+
 </body>
 </html>

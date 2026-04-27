@@ -1,19 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic page setup -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Dashboard | Support Portal</title>
+
+    <!-- Shared stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Dashboard JavaScript -->
     <script src="js/dashboard.js" defer></script>
+    <script src="js/logout.js" defer></script>
 </head>
 <body>
-    <h1>Dashboard</h1>
-    <p id="welcomeMessage"></p>
 
-    <a href="submit-request.html">Submit a Request</a><br><br>
-    <a href="request-history.html">View Request History</a><br><br>
-    
-    <button id="logoutBtn">Logout</button>
+    <!-- Shared header/navigation -->
+    <header class="site-header">
+        <div class="header-container">
+            <h1 class="logo">Support Portal</h1>
+
+            <nav class="main-nav">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="submit-request.html">Submit Request</a>
+                <a href="request-history.html">Request History</a>
+                <a href="#" id="logoutLink">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard content -->
+    <main class="dashboard-container">
+
+        <!-- Welcome section -->
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">Customer Dashboard</p>
+                <h2>Welcome back</h2>
+                <p>View your recent support requests, check their status, or submit a new request.</p>
+            </div>
+
+            <a href="submit-request.html" class="primary-button">Submit New Request</a>
+        </section>
+
+        <!-- Dynamic status summary cards -->
+        <section class="status-grid">
+            <div class="status-card">
+                <p>Total Requests</p>
+                <h3 id="totalRequests">0</h3>
+            </div>
+
+            <div class="status-card">
+                <p>Pending</p>
+                <h3 id="pendingRequests">0</h3>
+            </div>
+
+            <div class="status-card">
+                <p>In Progress</p>
+                <h3 id="inProgressRequests">0</h3>
+            </div>
+
+            <div class="status-card">
+                <p>Resolved</p>
+                <h3 id="resolvedRequests">0</h3>
+            </div>
+        </section>
+
+        <!-- Dynamic recent requests section -->
+        <section class="requests-section">
+            <div class="section-header">
+                <h2>Recent Requests</h2>
+                <a href="request-history.html">View all</a>
+            </div>
+
+            <div id="requestList" class="request-list">
+                <!-- JavaScript will place request cards here -->
+            </div>
+        </section>
+
+    </main>
 </body>
 </html>

@@ -1,9 +1,640 @@
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    padding: 40px;
+/* ==================================================
+   GLOBAL RESET (MEYER)
+================================================== */
+/* http://meyerweb.com/eric/tools/css/reset/ */
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
 }
 
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+
+body {
+	line-height: 1;
+}
+
+ol, ul {
+	list-style: none;
+}
+
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+/* Fix box sizing cleanly */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ==================================================
+   DESIGN TOKENS
+================================================== */
+
+:root {
+    --navy-deep: #1e3a5f;      
+    --navy-main: #2f6fa3;      
+    --teal-accent: #4da3d9;    
+
+    --page-bg: #f4f8fb;
+    --card-bg: #ffffff;
+    --soft-bg: #f8fbfd;
+
+    --text-dark: #102a43;
+    --text-mid: #52616b;
+    --text-light: #627d98;
+
+    --border-soft: #e3edf3;
+
+    --pending-bg: #fff7e6;
+    --pending-text: #b26a00;
+
+    --progress-bg: #e6f4f7;
+    --progress-text: #0f6b78;
+
+    --resolved-bg: #e8f7ec;
+    --resolved-text: #1e7a3f;
+
+    --font-main: 'Work Sans', sans-serif;
+}
+
+/* ==================================================
+   BASE + TYPOGRAPHY
+================================================== */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--page-bg);
+    color: var(--text-dark);
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography hierarchy */
+
 h1 {
-    color: #333;
+    font-size: 2.125rem;
+    font-weight: 700;
+    letter-spacing: -0.03rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.625rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+p {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-mid);
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.main-nav a {
+    font-size: 0.875rem;
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    font-weight: 600;
+
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Spacing between text elements */
+
+h1, h2, h3 {
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-bottom: 0.75rem;
+}
+
+/* Global transitions */
+
+a, button {
+    transition: all 0.2s ease;
+}
+
+/* ==================================================
+   HEADER + NAV
+================================================== */
+
+.site-header {
+    background: var(--navy-deep);
+    color: white;
+    padding: 1.125rem 0;
+}
+
+.header-container {
+    width: 92%;
+    max-width: 71.875rem;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+}
+
+.main-nav a:hover {
+    color: white;
+}
+
+/* Active nav */
+
+.main-nav a.active {
+    color: white;
+    position: relative;
+}
+
+.main-nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -0.375rem;
+    left: 0;
+    width: 100%;
+    height: 0.125rem;
+    background: var(--teal-accent);
+}
+
+/* ==================================================
+   BUTTONS
+================================================== */
+
+.primary-button {
+    background: var(--card-bg);
+    color: var(--navy-main);
+    padding: 0.875rem 1.375rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1.125rem rgba(0,0,0,0.12);
+}
+
+/* ==================================================
+   LAYOUT
+================================================== */
+
+.dashboard-container {
+    width: 92%;
+    max-width: 71.875rem;
+    margin: 3rem auto;
+}
+
+/* ==================================================
+   SECTION HEADERS
+================================================== */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.section-header h2 {
+    margin-bottom: 0;
+}
+
+.section-header a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--navy-main);
+    text-decoration: none;
+}
+
+.section-header a:hover {
+    color: var(--teal-accent);
+    text-decoration: underline;
+}
+
+/* ==================================================
+   HERO SECTION
+================================================== */
+
+.welcome-section {
+    background: linear-gradient(135deg, var(--navy-main), var(--teal-accent));
+    color: white;
+    padding: 2.25rem;
+    border-radius: 1.125rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Fixing hero text readability + hierarchy */
+
+.welcome-section h1,
+.welcome-section h2 {
+    color: white;
+}
+
+.welcome-section p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 32rem;
+}
+
+/* Override global eyebrow only inside hero */
+.welcome-section .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Clean spacing inside hero text block */
+.welcome-section div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* ==================================================
+   STATUS CARDS
+================================================== */
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.125rem;
+    margin-bottom: 2rem;
+}
+
+.status-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.375rem rgba(0,0,0,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.status-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.875rem 1.75rem rgba(0,0,0,0.08);
+}
+
+.status-card h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--navy-main);
+}
+
+.status-card p {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 0.25rem;
+}
+
+.status-card:nth-child(2) {
+    border-top: 3px solid var(--pending-text);
+}
+
+.status-card:nth-child(3) {
+    border-top: 3px solid var(--progress-text);
+}
+
+.status-card:nth-child(4) {
+    border-top: 3px solid var(--resolved-text);
+}
+
+/* ==================================================
+   REQUEST LIST
+================================================== */
+
+.requests-section {
+    background: var(--card-bg);
+    padding: 1.75rem;
+    border-radius: 1rem;
+}
+
+.request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.request-card {
+    border: 1px solid var(--border-soft);
+    border-radius: 0.875rem;
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    background: var(--card-bg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.request-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.625rem 1.375rem rgba(0,0,0,0.06);
+}
+
+.request-actions {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+/* Link on the right side of each request */
+
+.details-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--navy-main);
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+}
+
+.details-link:hover {
+    background: var(--soft-bg);
+    text-decoration: none;
+}
+
+/* ==================================================
+   REQUEST DETAIL
+================================================== */
+
+.detail-section {
+    background: var(--card-bg);
+    padding: 1.75rem;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.375rem rgba(0,0,0,0.06);
+}
+
+.detail-section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.detail-section h3 {
+    margin-bottom: 0.35rem;
+}
+
+.detail-section p {
+    margin-bottom: 0.75rem;
+}
+
+/* Request details grid */
+.request-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: var(--soft-bg);
+    border-radius: 0.875rem;
+}
+
+/* Label (small text above values) */
+.detail-label {
+    font-size: 0.8125rem;
+    color: var(--text-light);
+    margin-bottom: 0.25rem;
+}
+
+/* Value (main text) */
+.detail-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0;
+}
+
+/* Description section */
+.detail-description {
+    margin-top: 1.5rem;
+}
+
+/* ==================================================
+   STATUS LABELS
+================================================== */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pending {
+    background: var(--pending-bg);
+    color: var(--pending-text);
+}
+
+.progress {
+    background: var(--progress-bg);
+    color: var(--progress-text);
+}
+
+.resolved {
+    background: var(--resolved-bg);
+    color: var(--resolved-text);
+}
+
+/* ==================================================
+   FORMS
+================================================== */
+
+.form-section {
+    background: var(--card-bg);
+    padding: 1.75rem;
+    border-radius: 1rem;
+    box-shadow: 0 0.375rem 1.125rem rgba(0,0,0,0.06);
+}
+
+.request-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 40rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.875rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 0.625rem;
+    font-family: var(--font-main);
+    font-size: 0.9375rem;
+    color: var(--text-dark);
+    background: var(--card-bg);
+}
+
+.form-group textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--teal-accent);
+    box-shadow: 0 0 0 0.1875rem rgba(31, 122, 140, 0.15);
+}
+
+.form-button {
+    align-self: flex-start;
+    background: var(--teal-accent);
+    color: white;
+}
+
+.form-button:hover {
+    background: var(--navy-main);
+}
+
+/* ==================================================
+   FORM MESSAGES
+================================================== */
+
+.form-message {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+input.error,
+textarea.error,
+select.error {
+    border-color: #c53030;
+    box-shadow: 0 0 0 0.125rem rgba(197, 48, 48, 0.15);
+}
+
+/* Error */
+.form-message.error {
+    color: #c53030;
+    background: #fdecea;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+}
+
+/* Success */
+.form-message.success {
+    color: #2f855a;
+    background: #e6f4ea;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+}
+
+/* ==================================================
+   AUTH
+================================================== */
+
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy-deep), var(--teal-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    padding: 2.25rem;
+    border-radius: 1.125rem;
+    max-width: 28rem;
+    width: 100%;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 50rem) {
+    .status-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .request-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 31.25rem) {
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
 }

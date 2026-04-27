@@ -1,19 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic page setup -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request Detail</title>
+    <title>Request Detail | Support Portal</title>
+
+    <!-- Shared stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Page JavaScript -->
     <script src="js/request-detail.js" defer></script>
+    <script src="js/logout.js" defer></script>
 </head>
 <body>
-    <h1>Request Detail</h1>
 
-    <div id="requestDetail"></div>
+    <!-- Shared header/navigation -->
+    <header class="site-header">
+        <div class="header-container">
+            <h1 class="logo">Support Portal</h1>
 
-    <br>
-    <a href="request-history.html">Back to Request History</a>
-    <a href="dashboard.html">Back to Dashboard</a>
+            <nav class="main-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="submit-request.html">Submit Request</a>
+                <a href="request-history.html" class="active">Request History</a>
+                <a href="#" id="logoutLink">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main request detail content -->
+    <main class="dashboard-container">
+
+        <!-- Page intro section -->
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">Request Detail</p>
+                <h2>Support request information</h2>
+                <p>Review the full details of this support request, including its category, status, and description.</p>
+            </div>
+
+            <a href="request-history.html" class="primary-button">Back to History</a>
+        </section>
+
+        <!-- Dynamic request detail section -->
+        <section class="detail-section">
+            <div id="requestDetail">
+                <!-- JavaScript will place request details here. LOOK THERE SILLY -->
+            </div>
+        </section>
+
+    </main>
+
 </body>
 </html>

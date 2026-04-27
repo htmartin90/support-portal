@@ -1,18 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic page setup -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request History</title>
+    <title>Request History | Support Portal</title>
+
+    <!-- Shared stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Page JavaScript -->
     <script src="js/request-history.js" defer></script>
+    <script src="js/logout.js" defer></script>
 </head>
 <body>
-    <h1>Request History</h1>
 
-    <div id="requestList"></div>
+    <!-- Shared header/navigation -->
+    <header class="site-header">
+        <div class="header-container">
+            <h1 class="logo">Support Portal</h1>
 
-    <br>
-    <a href="dashboard.html">Back to Dashboard</a>
+            <nav class="main-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="submit-request.html">Submit Request</a>
+                <a href="request-history.html" class="active">Request History</a>
+                <a href="#" id="logoutLink">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main request history content -->
+    <main class="dashboard-container">
+
+        <!-- Page intro section -->
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">Request History</p>
+                <h2>View all requests</h2>
+                <p>Review every support request you have submitted and check the current status of each one.</p>
+            </div>
+
+            <a href="dashboard.html" class="primary-button">Back to Dashboard</a>
+        </section>
+
+        <!-- Full request list section -->
+        <section class="requests-section">
+            <div class="section-header">
+                <h2>All Requests</h2>
+            </div>
+
+            <div id="requestList" class="request-list">
+                <!-- JavaScript will place all request cards here -->
+            </div>
+        </section>
+
+    </main>
+
 </body>
 </html>

@@ -1,19 +1,24 @@
+// Import packages
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const db = require('./db');
 
+// create app and set port
 const app = express();
 const PORT = 3000;
 
+//middleware
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
 
+// test the server
 app.get('/api/test', (req, res) => {
   res.json({ message: 'Server is working.' });
 });
 
+// test database connection
 app.get('/api/db-test', (req, res) => {
   db.query('SELECT 1 + 1 AS result', (err, results) => {
     if (err) {
@@ -28,17 +33,18 @@ app.get('/api/db-test', (req, res) => {
   });
 });
 
+// registering a new user
 app.post('/api/register', (req, res) => {
   const { full_name, email, password } = req.body;
 
-  const sql = 'INSERT  INTO users (full_name, email, password) VALUES (?, ?, ?)';
+  const sql = 'INSERT INTO users (full_name, email, password) VALUES (?, ?, ?)';
 
   db.query(sql, [full_name, email, password], (err, result) => {
     if (err) {
       console.error(err);
 
       if (err.code === 'ER_DUP_ENTRY') {
-        return res.status(400).jason({ error: 'Email already exists.' });
+        return res.status(400).json({ error: 'Email already exists.' });
       }
 
       return res.status(500).json({ error: 'Failed to register user.' });
@@ -49,6 +55,7 @@ app.post('/api/register', (req, res) => {
   });
 });
 
+// user login 
 app.post('/api/login', (req,res) => {
   const { email, password } = req.body;
 
@@ -68,6 +75,7 @@ app.post('/api/login', (req,res) => {
   });
 });
 
+// submit new request
 app.post('/api/requests', (req, res) => {
   const { user_id, subject, category, description } = req.body;
 
@@ -86,6 +94,7 @@ app.post('/api/requests', (req, res) => {
   });
 });
 
+// need to get all requests from a single user
 app.get('/api/requests/:userId', (req, res) => {
   const { userId } = req.params;
 
@@ -101,6 +110,7 @@ app.get('/api/requests/:userId', (req, res) => {
   });
 });
 
+// get a request by ID
 app.get('/api/request/:id', (req, res) => {
   const { id } = req.params;
 
@@ -120,6 +130,7 @@ app.get('/api/request/:id', (req, res) => {
   });
 });
 
+// start the server 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
