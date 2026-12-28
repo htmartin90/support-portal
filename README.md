@@ -11,7 +11,7 @@ A full-stack web application that gives users a clear and organized way to submi
 Use the dedicated test account below to explore the application without creating a new profile.
 
 - **Email:** `test@email.com`
-- **Password:** `Test1`
+- **Password:** `test1`
 
 ---
 
