@@ -16,17 +16,39 @@ async function hashPlainTextPasswords() {
     await db.query(`ALTER TABLE users MODIFY password VARCHAR(255) ${nullable}`);
   }
 
-  const [users] = await db.query('SELECT id, password FROM users');
+  // A transaction saves every change together, or none of them if something fails
+  const connection = await db.getConnection();
   let count = 0;
 
-  for (const user of users) {
-    if (!user.password || BCRYPT_HASH.test(user.password)) {
-      continue;
+  try {
+    await connection.beginTransaction();
+
+    const [users] = await connection.query('SELECT id, password FROM users FOR UPDATE');
+
+    for (const user of users) {
+      if (!user.password || BCRYPT_HASH.test(user.password)) {
+        continue;
+      }
+
+      const hash = await bcrypt.hash(user.password, 10);
+      await connection.query('UPDATE users SET password = ? WHERE id = ?', [hash, user.id]);
+
+      // Read the hash back and make sure the original password still matches it
+      const [saved] = await connection.query('SELECT password FROM users WHERE id = ?', [user.id]);
+
+      if (!(await bcrypt.compare(user.password, saved[0].password))) {
+        throw new Error(`Password check failed for user ${user.id}. No passwords were changed.`);
+      }
+
+      count++;
     }
 
-    const hash = await bcrypt.hash(user.password, 10);
-    await db.query('UPDATE users SET password = ? WHERE id = ?', [hash, user.id]);
-    count++;
+    await connection.commit();
+  } catch (err) {
+    await connection.rollback();
+    throw err;
+  } finally {
+    connection.release();
   }
 
   if (count > 0) {
