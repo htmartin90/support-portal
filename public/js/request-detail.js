@@ -1,12 +1,5 @@
 // Runs when the request detail page loads
 document.addEventListener('DOMContentLoaded', function () {
-    const userId = localStorage.getItem('userId');
-
-    if (!userId) {
-        window.location.href = 'login.html';
-        return;
-    }
-
     loadRequestDetail();
 });
 
@@ -22,7 +15,12 @@ async function loadRequestDetail() {
     }
 
     try {
-        const response = await fetch(`/api/request/${requestId}`);
+        const response = await fetch(`/api/request/${encodeURIComponent(requestId)}`);
+
+        if (redirectIfLoggedOut(response)) {
+            return;
+        }
+
         const request = await response.json();
 
         if (!response.ok) {
@@ -35,17 +33,17 @@ async function loadRequestDetail() {
 
                 <div class="detail-header">
                     <div>
-                        <h2>${request.subject}</h2>
+                        <h2>${escapeHtml(request.subject)}</h2>
                         <p class="detail-subtext">Submitted on ${formatDate(request.created_at)}</p>
                     </div>
 
-                    <span class="status ${getStatusClass(request.status)}">${request.status}</span>
+                    <span class="status ${getStatusClass(request.status)}">${escapeHtml(request.status)}</span>
                 </div>
 
                 <div class="request-details">
                     <div>
                         <p class="detail-label">Category</p>
-                        <p class="detail-value">${request.category}</p>
+                        <p class="detail-value">${escapeHtml(request.category)}</p>
                     </div>
 
                     <div>
@@ -56,7 +54,7 @@ async function loadRequestDetail() {
 
                 <div class="detail-description">
                     <h3>Description</h3>
-                    <p>${request.description}</p>
+                    <p>${escapeHtml(request.description)}</p>
                 </div>
 
             </article>

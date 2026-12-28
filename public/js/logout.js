@@ -6,12 +6,20 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    logoutLink.addEventListener('click', function (e) {
+    logoutLink.addEventListener('click', async function (e) {
         e.preventDefault();
 
-        localStorage.removeItem('userId');
-        localStorage.removeItem('userName');
+        try {
+            const response = await fetch('/api/logout', { method: 'POST' });
 
-        window.location.href = 'login.html';
+            if (!response.ok) {
+                throw new Error('Logout failed');
+            }
+
+            window.location.href = 'login.html';
+        } catch (error) {
+            console.error('Error logging out:', error);
+            alert('Could not log you out. Please try again.');
+        }
     });
 });

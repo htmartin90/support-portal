@@ -26,6 +26,7 @@ This project was built to strengthen my understanding of how a frontend interfac
 ## Features
 
 - User registration and login
+- Hashed passwords and server-side sessions
 - Structured support request submission
 - User-specific request history
 - Individual request detail pages
@@ -44,6 +45,7 @@ This project was built to strengthen my understanding of how a frontend interfac
 - Node.js
 - Express
 - MySQL
+- bcrypt and express-session
 - Render
 
 ---
@@ -55,7 +57,10 @@ This project was built to strengthen my understanding of how a frontend interfac
 - The database uses a one-to-many relationship, allowing each user to create multiple requests
 - The frontend sends and retrieves data through the Express API
 - Requests are connected to individual users and displayed in their request history
-- Environment variables are used to manage the deployed database connection
+- Passwords are hashed with bcrypt before they are saved
+- Logging in starts a session stored in MySQL, and the browser holds only a signed, HTTP-only cookie
+- The API takes the user's ID from the session, so users can only open their own requests
+- Environment variables are used to manage the deployed database connection and the `SESSION_SECRET` that signs session cookies
 
 ---
 
@@ -72,7 +77,6 @@ This project was built to strengthen my understanding of how a frontend interfac
 
 ## Future Improvements
 
-- Add secure password hashing and session-based authentication
 - Create administrative roles for reviewing and managing requests
 - Allow support staff to update request statuses
 - Add comments and communication within individual requests

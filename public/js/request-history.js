@@ -1,21 +1,19 @@
 // Runs when the request history page loads
 document.addEventListener('DOMContentLoaded', function () {
-    const userId = localStorage.getItem('userId');
-
-    if (!userId) {
-        window.location.href = 'login.html';
-        return;
-    }
-
-    loadRequests(userId);
+    loadRequests();
 });
 
 // Gets all requests for the logged-in user
-async function loadRequests(userId) {
+async function loadRequests() {
     const requestList = document.getElementById('requestList');
 
     try {
-        const response = await fetch(`/api/requests/${userId}`);
+        const response = await fetch('/api/requests');
+
+        if (redirectIfLoggedOut(response)) {
+            return;
+        }
+
         const requests = await response.json();
 
         if (!response.ok) {
@@ -36,12 +34,12 @@ async function loadRequests(userId) {
 
             requestCard.innerHTML = `
                 <div>
-                    <h3>${request.subject}</h3>
-                    <p>${request.category} • Submitted on ${formatDate(request.created_at)}</p>
+                    <h3>${escapeHtml(request.subject)}</h3>
+                    <p>${escapeHtml(request.category)} • Submitted on ${formatDate(request.created_at)}</p>
                 </div>
 
                 <div class="request-actions">
-                    <span class="status ${getStatusClass(request.status)}">${request.status}</span>
+                    <span class="status ${getStatusClass(request.status)}">${escapeHtml(request.status)}</span>
                     <a href="request-detail.html?id=${request.id}" class="details-link">View Details</a>
                 </div>
             `;

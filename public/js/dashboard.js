@@ -1,22 +1,18 @@
 // Runs when the dashboard page loads
 document.addEventListener('DOMContentLoaded', function () {
-    const userId = localStorage.getItem('userId');
-
-    // If no user is logged in, send them back to login
-    if (!userId) {
-        window.location.href = 'login.html';
-        return;
-    }
-
-    loadDashboardRequests(userId);
+    loadDashboardRequests();
 });
 
 // Gets the logged-in user's requests from the backend
-async function loadDashboardRequests(userId) {
+async function loadDashboardRequests() {
     const requestList = document.getElementById('requestList');
 
     try {
-        const response = await fetch(`/api/requests/${userId}`);
+        const response = await fetch('/api/requests');
+
+        if (redirectIfLoggedOut(response)) {
+            return;
+        }
 
         const requests = await response.json();
 
@@ -24,7 +20,7 @@ async function loadDashboardRequests(userId) {
             updateStatusCards(requests);
             displayRecentRequests(requests);
         } else {
-            requestList.innerHTML = `<p class="error-message">${requests.error || 'Could not load requests.'}</p>`;
+            requestList.innerHTML = `<p class="error-message">${escapeHtml(requests.error) || 'Could not load requests.'}</p>`;
         }
     } catch (error) {
         console.error('Error loading dashboard:', error);
@@ -73,12 +69,12 @@ function displayRecentRequests(requests) {
 
         requestCard.innerHTML = `
             <div>
-                <h3>${request.subject}</h3>
+                <h3>${escapeHtml(request.subject)}</h3>
                 <p>Submitted on ${formatDate(request.created_at)}</p>
             </div>
             
             <div class="request-actions">
-                <span class="status ${getStatusClass(request.status)}">${request.status}</span>
+                <span class="status ${getStatusClass(request.status)}">${escapeHtml(request.status)}</span>
                 <a href="request-detail.html?id=${request.id}" class="details-link">View Details</a>
             </div>
         `;

@@ -1,17 +1,17 @@
 // Runs when the submit request page loads
-document.addEventListener('DOMContentLoaded', function () {
-    const userId = localStorage.getItem('userId');
+document.addEventListener('DOMContentLoaded', async function () {
+    setupRequestForm();
 
-    if (!userId) {
-        window.location.href = 'login.html';
-        return;
+    // Send logged-out visitors to the login page before they fill in the form
+    try {
+        redirectIfLoggedOut(await fetch('/api/session'));
+    } catch (error) {
+        console.error('Error checking login:', error);
     }
-
-    setupRequestForm(userId);
 });
 
 // Handles the request form submission
-function setupRequestForm(userId) {
+function setupRequestForm() {
     document.getElementById('requestForm').addEventListener('submit', async function (e) {
         e.preventDefault();
 
@@ -31,12 +31,15 @@ function setupRequestForm(userId) {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    user_id: userId,
                     subject,
                     category,
                     description
                 })
             });
+
+            if (redirectIfLoggedOut(response)) {
+                return;
+            }
 
             const data = await response.json();
 

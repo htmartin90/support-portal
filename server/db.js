@@ -1,6 +1,8 @@
-const mysql = require('mysql2');
+const mysql = require('mysql2/promise');
 
-const connection = mysql.createConnection({
+// A pool opens new connections as needed, so one dropped connection
+// does not take the whole app down
+const db = mysql.createPool({
     host: process.env.MYSQLHOST,
     port: process.env.MYSQLPORT,
     user: process.env.MYSQLUSER,
@@ -8,13 +10,4 @@ const connection = mysql.createConnection({
     database: process.env.MYSQLDATABASE
 });
 
-connection.connect((err) => {
-    if (err) {
-        console.error('Database connection failed:', err);
-        return;
-    }
-
-    console.log('Connected to MySQL database.');
-});
-
-module.exports = connection;
+module.exports = db;
